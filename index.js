@@ -20,8 +20,6 @@ const client = new MongoClient(uri, {
   }
 });
 
-
-
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
@@ -73,9 +71,7 @@ app.get('/latest-courses', async (req, res) => {
     };
     const result = await coursesCollection.updateOne(query, update);
     res.send(result);
-})
-   
- 
+}) 
 
 app.post('/enroll', async (req, res) => {
   const { userEmail, courseId } = req.body;
@@ -95,9 +91,6 @@ app.post('/enroll', async (req, res) => {
   res.send(result);
 });
 
-
-
-
 app.get('/enroll/user/:email', async (req, res) => {   
   const userEmail = req.params.email;
   const enrollments = await enrollmentsCollection.find({ userEmail }).toArray();
@@ -113,8 +106,6 @@ app.get('/enroll/user/:email', async (req, res) => {
   res.send(combined);
 });
 
-
-
 app.delete('/enroll/:id', async (req, res) => {
   const id = req.params.id;
   const enrollment = await enrollmentsCollection.findOne({ _id: new ObjectId(id) });
@@ -127,19 +118,8 @@ app.delete('/enroll/:id', async (req, res) => {
     { $inc: { enrolledCount: -1 } }
   );
   res.send(result);
-});
+}); 
 
-
-
-
-
-
-
-
-
-
-
-    
     // Send a ping to confirm a successful connection
     // await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
